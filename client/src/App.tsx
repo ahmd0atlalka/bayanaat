@@ -12,6 +12,7 @@ import Unit4 from "./pages/Unit4";
 import Unit5 from "./pages/Unit5";
 import Projects from "./pages/Projects";
 import ProjectGuide from "./pages/ProjectGuide";
+import StatisticsIntro from "./pages/StatisticsIntro";
 import ComingSoon from "./pages/ComingSoon";
 
 function Router() {
@@ -25,6 +26,7 @@ function Router() {
       <Route path="/unit5" component={Unit5} />
       <Route path="/projects" component={Projects} />
       <Route path="/guide" component={ProjectGuide} />
+      <Route path="/statistics" component={StatisticsIntro} />
       <Route path="/special-tutorials">
         <ComingSoon 
           title="شروحات خاصة" 

@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
-import { Menu, BarChart2, Database, FileSpreadsheet, PieChart, Activity, Home, Settings, Layers } from "lucide-react";
+import { Menu, BarChart2, Database, FileSpreadsheet, PieChart, Activity, Home, Settings, Layers, Sigma } from "lucide-react";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
@@ -11,6 +11,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const navItems = [
     { name: "الرئيسية", path: "/", icon: Home },
     { name: "الوحدة 1: الأساسيات", path: "/unit1", icon: Activity },
+    { name: "مقدمة في الإحصاء", path: "/statistics", icon: Sigma },
     { name: "الوحدة 2: Excel", path: "/unit2", icon: FileSpreadsheet },
     { name: "الوحدة 3: SQL", path: "/unit3", icon: Database },
     { name: "الوحدة 4: Power BI", path: "/unit4", icon: BarChart2 },
