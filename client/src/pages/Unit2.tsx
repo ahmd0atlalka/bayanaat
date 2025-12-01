@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { PlayCircle, FileSpreadsheet, Calculator, Filter, Table as TableIcon } from "lucide-react";
+import { PlayCircle, FileSpreadsheet, Calculator, Filter, Table as TableIcon, Activity, Sigma, BarChart3 } from "lucide-react";
 
 export default function Unit2() {
   return (
@@ -47,6 +47,10 @@ export default function Unit2() {
             <TabsTrigger value="functions" className="flex-1 min-w-[120px] data-[state=active]:bg-green-500/20 data-[state=active]:text-green-400 data-[state=active]:shadow-[0_0_10px_rgba(34,197,94,0.2)] transition-all duration-300">
               <Calculator className="w-4 h-4 ml-2" />
               الدوال الأساسية
+            </TabsTrigger>
+            <TabsTrigger value="statistics" className="flex-1 min-w-[120px] data-[state=active]:bg-green-500/20 data-[state=active]:text-green-400 data-[state=active]:shadow-[0_0_10px_rgba(34,197,94,0.2)] transition-all duration-300">
+              <Activity className="w-4 h-4 ml-2" />
+              الإحصاء والتحليل
             </TabsTrigger>
             <TabsTrigger value="videos" className="flex-1 min-w-[120px] data-[state=active]:bg-green-500/20 data-[state=active]:text-green-400 data-[state=active]:shadow-[0_0_10px_rgba(34,197,94,0.2)] transition-all duration-300">
               <PlayCircle className="w-4 h-4 ml-2" />
@@ -120,6 +124,90 @@ export default function Unit2() {
                     <p className="text-sm">
                       لديك جدول مبيعات ضخم؟ استخدم PivotTable لمعرفة "إجمالي المبيعات لكل منطقة" أو "المنتج الأكثر مبيعًا" في ثوانٍ.
                     </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
+          {/* Statistics Content */}
+          <TabsContent value="statistics" className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="space-y-8">
+              <Card className="bg-card/40 backdrop-blur-sm border-border/40">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-xl text-green-400">
+                    <BarChart3 className="w-6 h-6" />
+                    أهمية التحليل الإحصائي في Excel
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 text-muted-foreground leading-relaxed">
+                  <p>
+                    التحليل الإحصائي ليس مجرد حساب أرقام، بل هو أداة لفهم "قصة" البيانات. يساعدك في:
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div className="bg-background/30 p-4 rounded-lg border border-white/5">
+                      <strong className="text-foreground block mb-1">التلخيص (Summarization)</strong>
+                      بدلاً من النظر إلى 1000 عملية بيع، يمكنك النظر إلى "المتوسط" لتعرف الأداء العام.
+                    </div>
+                    <div className="bg-background/30 p-4 rounded-lg border border-white/5">
+                      <strong className="text-foreground block mb-1">المقارنة (Comparison)</strong>
+                      هل أداء الفرع (أ) أفضل من الفرع (ب)؟ دوال الجمع والمتوسط تجيبك بدقة.
+                    </div>
+                    <div className="bg-background/30 p-4 rounded-lg border border-white/5">
+                      <strong className="text-foreground block mb-1">اكتشاف الشذوذ (Outliers)</strong>
+                      دوال الحد الأقصى والأدنى تكشف لك القيم المتطرفة (مثل خطأ في إدخال سعر).
+                    </div>
+                    <div className="bg-background/30 p-4 rounded-lg border border-white/5">
+                      <strong className="text-foreground block mb-1">قياس التشتت (Dispersion)</strong>
+                      الانحراف المعياري يخبرك بمدى استقرار البيانات (هل المبيعات ثابتة أم متذبذبة؟).
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-card/40 backdrop-blur-sm border-border/40">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-xl text-green-400">
+                    <Sigma className="w-6 h-6" />
+                    الدوال الإحصائية والرياضية (2.6.1)
+                  </CardTitle>
+                  <CardDescription>شرح مفصل للدوال المطلوبة في المنهج مع أمثلة عملية</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="rounded-xl border border-border/40 overflow-hidden">
+                    <Table>
+                      <TableHeader className="bg-background/50">
+                        <TableRow>
+                          <TableHead className="text-right font-bold text-green-400 w-[200px]">الدالة (Function)</TableHead>
+                          <TableHead className="text-right font-bold">الوصف والاستخدام</TableHead>
+                          <TableHead className="text-right font-bold font-mono text-xs md:text-sm w-[250px]">مثال (Syntax)</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {[
+                          { func: "COUNT", name: "دالة العد", desc: "تعد الخلايا التي تحتوي على أرقام فقط.", ex: "=COUNT(A1:A10)" },
+                          { func: "AVERAGE", name: "المتوسط الحسابي", desc: "تحسب مجموع القيم مقسوماً على عددها.", ex: "=AVERAGE(B2:B20)" },
+                          { func: "SUM", name: "دالة الجمع", desc: "تجمع كافة الأرقام في النطاق المحدد.", ex: "=SUM(C2:C100)" },
+                          { func: "MIN", name: "الحد الأدنى", desc: "تستخرج أصغر قيمة رقمية في النطاق.", ex: "=MIN(D2:D50)" },
+                          { func: "MAX", name: "الحد الأقصى", desc: "تستخرج أكبر قيمة رقمية في النطاق.", ex: "=MAX(D2:D50)" },
+                          { func: "POWER", name: "دالة الأس", desc: "ترفع رقماً لأس معين (بديل لعلامة ^).", ex: "=POWER(5, 2) // Result: 25" },
+                          { func: "SUBTOTAL", name: "المجموع الفرعي", desc: "تجري عمليات (جمع، عد..) مع تجاهل الخلايا المخفية بالفلتر.", ex: "=SUBTOTAL(9, A1:A10)" },
+                          { func: "STDEV.P", name: "الانحراف المعياري (مجتمع)", desc: "لقياس التشتت عندما تملك بيانات المجتمع بالكامل.", ex: "=STDEV.P(Range)" },
+                          { func: "STDEV.S", name: "الانحراف المعياري (عينة)", desc: "لقياس التشتت لعينة من البيانات (الأكثر استخداماً).", ex: "=STDEV.S(Range)" },
+                          { func: "VAR.P", name: "التباين (مجتمع)", desc: "مربع الانحراف المعياري للمجتمع.", ex: "=VAR.P(Range)" },
+                          { func: "VAR.S", name: "التباين (عينة)", desc: "مربع الانحراف المعياري للعينة.", ex: "=VAR.S(Range)" },
+                        ].map((row, i) => (
+                          <TableRow key={i} className="hover:bg-green-500/5 transition-colors">
+                            <TableCell>
+                              <div className="font-bold text-foreground">{row.name}</div>
+                              <div className="font-mono text-green-300 text-sm dir-ltr text-right">{row.func}</div>
+                            </TableCell>
+                            <TableCell className="text-muted-foreground">{row.desc}</TableCell>
+                            <TableCell className="font-mono text-xs md:text-sm text-muted-foreground dir-ltr text-left bg-background/50 p-2 rounded">{row.ex}</TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
                   </div>
                 </CardContent>
               </Card>
