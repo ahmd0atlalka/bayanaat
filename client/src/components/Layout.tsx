@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, BarChart2, Database, FileSpreadsheet, PieChart, Activity, Home } from "lucide-react";
+import { Menu, BarChart2, Database, FileSpreadsheet, PieChart, Activity, Home, Settings, Layers } from "lucide-react";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
@@ -15,7 +15,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     { name: "الوحدة 3: SQL", path: "/unit3", icon: Database },
     { name: "الوحدة 4: Power BI", path: "/unit4", icon: BarChart2 },
     { name: "الوحدة 5: Tableau", path: "/unit5", icon: PieChart },
+    { name: "دليل المشروع", path: "/guide", icon: Settings },
     { name: "مشاريع كاملة", path: "/projects", icon: BarChart2 },
+    { name: "شروحات خاصة", path: "/special-tutorials", icon: Layers },
+    { name: "مواد بجروت", path: "/bagrut", icon: FileSpreadsheet },
   ];
 
   return (

@@ -11,6 +11,8 @@ import Unit3 from "./pages/Unit3";
 import Unit4 from "./pages/Unit4";
 import Unit5 from "./pages/Unit5";
 import Projects from "./pages/Projects";
+import ProjectGuide from "./pages/ProjectGuide";
+import ComingSoon from "./pages/ComingSoon";
 
 function Router() {
   return (
@@ -22,6 +24,19 @@ function Router() {
       <Route path="/unit4" component={Unit4} />
       <Route path="/unit5" component={Unit5} />
       <Route path="/projects" component={Projects} />
+      <Route path="/guide" component={ProjectGuide} />
+      <Route path="/special-tutorials">
+        <ComingSoon 
+          title="شروحات خاصة" 
+          desc="نعمل حالياً على إعداد مجموعة من الشروحات المتقدمة والمخصصة لمواضيع محددة في علم البيانات. انتظرونا قريباً!" 
+        />
+      </Route>
+      <Route path="/bagrut">
+        <ComingSoon 
+          title="مواد بجروت" 
+          desc="سيتم توفير نماذج امتحانات سابقة، حلول نموذجية، وملخصات شاملة لمادة البجروت في علم البيانات قريباً." 
+        />
+      </Route>
       <Route component={NotFound} />
     </Switch>
   );
