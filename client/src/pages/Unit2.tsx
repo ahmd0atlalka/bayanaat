@@ -52,6 +52,10 @@ export default function Unit2() {
               <Activity className="w-4 h-4 ml-2" />
               الإحصاء والتحليل
             </TabsTrigger>
+            <TabsTrigger value="advanced" className="flex-1 min-w-[120px] data-[state=active]:bg-green-500/20 data-[state=active]:text-green-400 data-[state=active]:shadow-[0_0_10px_rgba(34,197,94,0.2)] transition-all duration-300">
+              <Filter className="w-4 h-4 ml-2" />
+              متقدم (جداول ومنطق)
+            </TabsTrigger>
             <TabsTrigger value="videos" className="flex-1 min-w-[120px] data-[state=active]:bg-green-500/20 data-[state=active]:text-green-400 data-[state=active]:shadow-[0_0_10px_rgba(34,197,94,0.2)] transition-all duration-300">
               <PlayCircle className="w-4 h-4 ml-2" />
               فيديوهات تعليمية
@@ -127,6 +131,132 @@ export default function Unit2() {
                   </div>
                 </CardContent>
               </Card>
+            </div>
+          </TabsContent>
+
+          {/* Advanced Content */}
+          <TabsContent value="advanced" className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="space-y-8">
+              {/* Logical Functions */}
+              <Card className="bg-card/40 backdrop-blur-sm border-border/40">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-xl text-green-400">
+                    <Calculator className="w-6 h-6" />
+                    1. دوال الأعمدة والمنطق (Logical Functions)
+                  </CardTitle>
+                  <CardDescription>تستخدم لإنشاء أعمدة جديدة واتخاذ قرارات بناءً على شروط.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Table>
+                    <TableHeader className="bg-background/50">
+                      <TableRow>
+                        <TableHead className="text-right font-bold text-green-400 w-[150px]">الدالة</TableHead>
+                        <TableHead className="text-right font-bold">الوصف</TableHead>
+                        <TableHead className="text-right font-bold font-mono text-xs md:text-sm w-[250px]">مثال</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      <TableRow>
+                        <TableCell className="font-bold font-mono text-green-300">IF</TableCell>
+                        <TableCell>ترجع قيمة إذا تحقق الشرط، وأخرى إذا لم يتحقق.</TableCell>
+                        <TableCell dir="ltr" className="font-mono text-xs text-muted-foreground">=IF(A2&gt;=60, "Pass", "Fail")</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="font-bold font-mono text-green-300">AND</TableCell>
+                        <TableCell>ترجع TRUE فقط إذا تحققت <strong className="text-white">جميع</strong> الشروط.</TableCell>
+                        <TableCell dir="ltr" className="font-mono text-xs text-muted-foreground">=AND(A2&gt;0, A2&lt;100)</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="font-bold font-mono text-green-300">OR</TableCell>
+                        <TableCell>ترجع TRUE إذا تحقق <strong className="text-white">أي</strong> شرط.</TableCell>
+                        <TableCell dir="ltr" className="font-mono text-xs text-muted-foreground">=OR(A2="Red", A2="Blue")</TableCell>
+                      </TableRow>
+                    </TableBody>
+                  </Table>
+                </CardContent>
+              </Card>
+
+              {/* Conditional Aggregation */}
+              <Card className="bg-card/40 backdrop-blur-sm border-border/40">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2 text-xl text-green-400">
+                    <Sigma className="w-6 h-6" />
+                    2. دوال التجميع الشرطي (Conditional Aggregation)
+                  </CardTitle>
+                  <CardDescription>تجمع بين القياس (العد/الجمع) والشرط. تستخدم للتلخيص.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Table>
+                    <TableHeader className="bg-background/50">
+                      <TableRow>
+                        <TableHead className="text-right font-bold text-green-400 w-[150px]">الدالة</TableHead>
+                        <TableHead className="text-right font-bold">الوصف</TableHead>
+                        <TableHead className="text-right font-bold font-mono text-xs md:text-sm w-[250px]">مثال</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      <TableRow>
+                        <TableCell className="font-bold font-mono text-green-300">COUNTIF</TableCell>
+                        <TableCell>عد الخلايا التي تحقق شرطاً واحداً.</TableCell>
+                        <TableCell dir="ltr" className="font-mono text-xs text-muted-foreground">=COUNTIF(B:B, "Male")</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="font-bold font-mono text-green-300">SUMIF</TableCell>
+                        <TableCell>جمع القيم بناءً على شرط واحد.</TableCell>
+                        <TableCell dir="ltr" className="font-mono text-xs text-muted-foreground">=SUMIF(C:C, "&gt;1000")</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="font-bold font-mono text-green-300">COUNTIFS</TableCell>
+                        <TableCell>عد الخلايا التي تحقق <strong className="text-white">عدة</strong> شروط.</TableCell>
+                        <TableCell dir="ltr" className="font-mono text-xs text-muted-foreground">=COUNTIFS(B:B,"M", C:C,"Pass")</TableCell>
+                      </TableRow>
+                      <TableRow>
+                        <TableCell className="font-bold font-mono text-green-300">SUMIFS</TableCell>
+                        <TableCell>جمع القيم بناءً على <strong className="text-white">عدة</strong> شروط.</TableCell>
+                        <TableCell dir="ltr" className="font-mono text-xs text-muted-foreground">=SUMIFS(D:D, B:B,"East")</TableCell>
+                      </TableRow>
+                    </TableBody>
+                  </Table>
+                </CardContent>
+              </Card>
+
+              {/* Tables & Cleaning */}
+              <div className="grid gap-6 md:grid-cols-2">
+                <Card className="bg-card/40 backdrop-blur-sm border-border/40">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-xl text-green-400">
+                      <TableIcon className="w-6 h-6" />
+                      3. الجداول (Tables)
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4 text-muted-foreground">
+                    <p>تحويل النطاق لجدول (Ctrl+T) يوفر:</p>
+                    <ul className="list-disc list-inside space-y-2 marker:text-green-400">
+                      <li><strong className="text-foreground">تنسيق تلقائي:</strong> ألوان متبادلة.</li>
+                      <li><strong className="text-foreground">مراجع هيكلية:</strong> استخدام أسماء الأعمدة في المعادلات <code>[@Price]</code>.</li>
+                      <li><strong className="text-foreground">صف الإجمالي:</strong> حساب المجموع والمتوسط بضغطة زر.</li>
+                      <li><strong className="text-foreground">تحديث تلقائي:</strong> المعادلات تشمل البيانات الجديدة تلقائياً.</li>
+                    </ul>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-card/40 backdrop-blur-sm border-border/40">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-xl text-green-400">
+                      <Filter className="w-6 h-6" />
+                      4. تنظيف البيانات (Cleaning)
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4 text-muted-foreground">
+                    <ul className="list-disc list-inside space-y-2 marker:text-green-400">
+                      <li><strong className="text-foreground">إزالة التكرارات:</strong> من تبويب Data &gt; Remove Duplicates.</li>
+                      <li><strong className="text-foreground">تمييز التكرارات:</strong> باستخدام Conditional Formatting.</li>
+                      <li><strong className="text-foreground">التحقق من الصحة:</strong> Data Validation لمنع الإدخال الخاطئ.</li>
+                      <li><strong className="text-foreground">القيم الشاذة:</strong> اكتشافها بالفرز (Sort) أو التصفية.</li>
+                    </ul>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </TabsContent>
 
