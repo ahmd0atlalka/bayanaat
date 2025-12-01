@@ -2,7 +2,7 @@ import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { Menu, BarChart2, Database, FileSpreadsheet, PieChart, Activity, Home, Settings, Layers } from "lucide-react";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -42,6 +42,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[280px] sm:w-[350px] border-l border-border/40 bg-background/80 backdrop-blur-xl">
+                <SheetTitle className="sr-only">قائمة التنقل</SheetTitle>
                 <nav className="flex flex-col gap-4 mt-8">
                   {navItems.map((item) => (
                     <Link key={item.path} href={item.path}>
