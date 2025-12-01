@@ -13,6 +13,7 @@ import Unit5 from "./pages/Unit5";
 import Projects from "./pages/Projects";
 import ProjectGuide from "./pages/ProjectGuide";
 import StatisticsIntro from "./pages/StatisticsIntro";
+import Quizzes from "./pages/Quizzes";
 import ComingSoon from "./pages/ComingSoon";
 
 function Router() {
@@ -27,6 +28,7 @@ function Router() {
       <Route path="/projects" component={Projects} />
       <Route path="/guide" component={ProjectGuide} />
       <Route path="/statistics" component={StatisticsIntro} />
+      <Route path="/quizzes" component={Quizzes} />
       <Route path="/special-tutorials">
         <ComingSoon 
           title="شروحات خاصة" 
